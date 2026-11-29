@@ -1,3 +1,5 @@
+/* Pretendard is served as a web font so the page looks the same on devices without it installed. */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
 :root {
   --navy: #10283f;
   --navy-2: #1d3f5f;
@@ -14,7 +16,7 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; overflow-x: hidden; color: var(--ink); background: var(--white); font-family: Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", system-ui, sans-serif; font-size: 16px; line-height: 1.65; }
+body { margin: 0; overflow-x: hidden; color: var(--ink); background: var(--white); font-family: "Pretendard Variable", Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; font-size: 16px; line-height: 1.65; }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
 button { font: inherit; }
@@ -1271,3 +1273,6 @@ a.publication:hover strong, a.publication:focus-visible strong { color: #9ed0ff;
 @media (max-width:680px) {
   .davinci-implementation { grid-template-columns:1fr; }
 }
+
+/* Keep Korean words whole in hero subtitles and fact cells (2026-11-29) */
+.case-subtitle, .case-facts dd { word-break: keep-all; overflow-wrap: break-word; }

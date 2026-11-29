@@ -29,7 +29,7 @@
 .language-switch a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 html[lang="en"] .portfolio-home { word-break: normal; overflow-wrap: break-word; }
 html[lang="en"] .portfolio-home .intro h1 {
-  font-family: Pretendard, system-ui, sans-serif;
+  font-family: "Pretendard Variable", Pretendard, system-ui, sans-serif;
   font-size: clamp(2.2rem, 3.6vw, 3.25rem);
   line-height: 1.15;
   letter-spacing: -.035em;
