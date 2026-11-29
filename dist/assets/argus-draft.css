@@ -494,3 +494,33 @@
 .argus-page .video-card figcaption,
 .argus-page .video-card figcaption span,
 .argus-page .noun-list li { font-size:.94rem; }
+
+/* Award badge and fifth hero fact (2026-11-29) */
+.argus-badge-group {
+  display:inline-flex;
+  align-items:center;
+  gap:.5rem;
+  flex-wrap:wrap;
+}
+
+.argus-award-badge {
+  border-color:var(--argus-blue);
+  background:var(--argus-blue);
+  color:#fff;
+}
+
+@media (min-width:901px) {
+  .argus-page .case-facts {
+    grid-template-columns:minmax(max-content,.8fr) .8fr 1.7fr 1.35fr 1.25fr;
+  }
+}
+
+@media (min-width:681px) and (max-width:900px) {
+  .argus-page .case-facts {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .argus-page .case-facts div {
+    border-bottom:1px solid var(--rule);
+  }
+}
