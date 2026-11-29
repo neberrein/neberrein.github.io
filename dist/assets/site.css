@@ -323,7 +323,7 @@ a.publication:hover strong, a.publication:focus-visible strong { color: #9ed0ff;
 .portfolio-home .site-header { background:rgba(247,249,251,.96); border-color:#d4dce3; }
 .intro { display:grid; grid-template-columns:minmax(0,1fr) 190px; gap:3rem; align-items:end; padding:7.5rem 0 3.2rem; }
 .overline { margin:0 0 1.2rem; color:var(--signal); font-size:.72rem; font-weight:850; letter-spacing:.14em; }
-.intro h1 { max-width:830px; margin:0; font-family:"Noto Serif KR", Georgia, serif; font-size:clamp(2.6rem,5.3vw,5.35rem); line-height:1.12; letter-spacing:-.052em; font-weight:760; word-break:keep-all; }
+.intro h1 { max-width:830px; margin:0; font-family:"Pretendard Variable", Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; font-size:clamp(2.6rem,5.3vw,5.35rem); line-height:1.12; letter-spacing:-.052em; font-weight:760; word-break:keep-all; }
 .portfolio-home .intro h1 { max-width:none; font-size:clamp(2.2rem,3.6vw,3.25rem); line-height:1.22; overflow-wrap:break-word; }
 .intro-name { margin:2rem 0 .5rem; font-size:1.28rem; font-weight:850; }
 .intro-name span { margin-left:.65rem; color:var(--slate); font-size:.86rem; font-weight:650; }
