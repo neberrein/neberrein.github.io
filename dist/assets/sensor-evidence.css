@@ -98,3 +98,15 @@
   border-radius: 0;
   background: #ed2525;
 }
+
+.sensor-field-video {
+  max-width: 760px;
+  margin: 1.2rem auto;
+}
+
+.sensor-field-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #070b0e;
+}
