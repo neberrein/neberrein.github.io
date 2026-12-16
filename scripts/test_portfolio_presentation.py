@@ -66,7 +66,7 @@ class PresentationTests(unittest.TestCase):
     def test_manta_explains_inputs_methods_and_validation_scope(self):
         home = (DIST / 'index.html').read_text(encoding='utf-8')
         manta = (DIST / 'projects/manta.html').read_text(encoding='utf-8')
-        self.assertIn('카메라와 라이다 기반 센서융합 및 차량 상태 추정, IMU 기반 주행 상태 판별부터', home)
+        self.assertIn('카메라와 라이다를 활용한 차량 상태 추정과 IMU 기반 주행 상태 판별을 연구했습니다.', home)
         self.assertIn('IMU 기반으로 전진, 후진, 정지의 주행 상태를 판별했습니다.', home)
         self.assertNotIn('카메라, 라이다, IMU 기반 센서융합', home)
         self.assertIn('한국교통연구원장상, 공과대학장상', home)
@@ -126,19 +126,26 @@ class PresentationTests(unittest.TestCase):
         self.assertEqual(parser.tags['og:image:width'], ['1200'])
         self.assertEqual(parser.tags['og:image:height'], ['630'])
 
+    def test_project_copy_and_video(self):
+        for base in (DIST, DIST / 'en'):
+            for page in (base / 'index.html', base / 'projects/imu-lstm-fsm.html', base / 'projects/rgb-classification.html'):
+                self.assertNotRegex(page.read_text(encoding='utf-8'), r'(?:4/6|2/5|2/7|4 of 6|2 of 5|2 of 7)')
+            demo = (base / 'projects/argus-drone.html').read_text(encoding='utf-8').split('id="final-demo">')[1].split('</figure>')[0]
+            self.assertIn('https://youtu.be/GB71l8QeNUk', demo.split('</video>')[1])
+
     def test_confirmed_scope_and_summary_polish(self):
         home = (DIST / 'index.html').read_text(encoding='utf-8')
         parser = MetaTags()
         parser.feed(home)
         self.assertEqual(parser.tags['description'], parser.tags['og:description'])
         self.assertNotIn('실제 플랫폼에 연결해', home)
-        self.assertIn('센서융합과 상태 추정, 경로 계획을 구현해<br>시뮬레이션과 실제 환경에서 검증했습니다', home)
+        self.assertIn('센서융합부터 경로 계획, 임베디드 SW까지<br>구현하고 실제 환경에서 검증했습니다', home)
         self.assertNotIn('DVO/Hybrid', home)
-        self.assertIn('A*, DVO 회피 경로 계획 구현, DVO 24조건 결과 분석', home)
+        self.assertIn('ROS 2와 Gazebo에서 DVO 시뮬레이션 24개 조건 비교', home)
         mosaic = (DIST / 'projects/mosaic-c2.html').read_text(encoding='utf-8')
         for page in (home, mosaic):
             self.assertIn('2026.07.17–2026.07.24', page)
-        self.assertIn('7개 운용 화면', home)
+        self.assertIn('운용 화면 7개', home)
         self.assertIn('전체 7개 중 대표 4종 소개', mosaic)
         self.assertIn('Command and Control, 지휘통제', mosaic)
         self.assertIn('실제 무기체계 성능을 의미하지 않습니다.', mosaic)
@@ -276,7 +283,7 @@ class PresentationTests(unittest.TestCase):
         rgb = (DIST / 'projects/rgb-classification.html').read_text(encoding='utf-8')
         sensor = (DIST / 'projects/sensor-fusion.html').read_text(encoding='utf-8')
         manta = (DIST / 'projects/manta.html').read_text(encoding='utf-8')
-        self.assertIn('CNN 정확도 99.91%', home)
+        self.assertIn('CNN 시험 정확도 99.91%', home)
         self.assertIn('시험 데이터 2,106장 기준', rgb)
         self.assertNotIn('0: 전진, 1: 후진, 2: 정지', imu)
         self.assertNotIn('상태 비교 그래프 원본 보기', imu)
