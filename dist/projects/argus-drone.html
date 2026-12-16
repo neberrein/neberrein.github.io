@@ -12,8 +12,8 @@
   <link rel="alternate" hreflang="x-default" href="https://neberrein.github.io/projects/argus-drone.html">
   <meta property="og:locale" content="ko_KR"><meta property="og:locale:alternate" content="en_US"><meta property="og:type" content="website"><meta property="og:title" content="ARGUS 온보드 AI 드론 열화상 표적 탐지 및 추적 | 곽민재"><meta property="og:description" content="ARGUS 온보드 열화상 탐지 및 추적 프로젝트. 열화상 이미지 34,155장 라벨 검수, 탐지 지연 61.3% 단축, 실내외 비행 검증. 2026년 최우수 프로젝트상 수상."><meta property="og:url" content="https://neberrein.github.io/projects/argus-drone.html"><meta property="og:image" content="https://neberrein.github.io/assets/images/argus-og.png"><meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/site.css?readability=20260914&amp;v=project-navigation-20260913">
-  <link rel="stylesheet" href="../assets/argus-draft.css?v=20261129-award">
+  <link rel="stylesheet" href="../assets/site.css?readability=20260914&amp;v=readable-20261217b">
+  <link rel="stylesheet" href="../assets/argus-draft.css?v=20261217b">
   <script src="../assets/site.js?v=languages-20261109b" defer></script>
   <link rel="stylesheet" href="../assets/project-languages.css?v=20261109">
 </head>
@@ -23,11 +23,11 @@
 <main id="main">
   <section class="case-hero section-shell">
     <a class="back-link" href="../index.html#projects">← 프로젝트 목록</a>
-    <div class="argus-status-row"><p class="case-label">ONBOARD AI / DRONE / OBJECT DETECTION &amp; TRACKING</p><span class="argus-badge-group"><span class="argus-draft-badge argus-award-badge">최우수 프로젝트상</span><span class="argus-draft-badge">완료</span></span></div>
+    <div class="argus-status-row"><p class="case-label">ONBOARD AI / DRONE / OBJECT DETECTION &amp; TRACKING</p><span class="argus-badge-group"><span class="argus-draft-badge argus-award-badge">최우수 프로젝트상</span></span></div>
     <h1>ARGUS 온보드 AI 드론 열화상 표적 탐지 및 추적 시스템</h1>
     <p class="argus-name-note"><strong>ARGUS</strong> AI-powered Real-time Ground Object UAV Surveillance</p>
     <p class="case-subtitle">ARGUS는 드론의 열화상 영상에서 지상 물체를 탐지하고 조종자가 선택한 대상을 추적합니다. 저는 6인 팀을 이끌며 YOLOX-S 학습, Hailo-8 추론 최적화와 다중 객체 추적을 맡았습니다. Raspberry Pi 5와 Hailo-8에서 영상 수신부터 객체 탐지까지 지연시간을 23.5 ms에서 9.1 ms로 61.3% 줄였습니다. 팀은 시뮬레이션과 실내외 비행으로 시스템을 검증해 요구사항 31건을 충족하고 시험 18건을 모두 통과했습니다.</p>
-    <dl class="case-facts"><div><dt>기간</dt><dd>2026.09–2026.11</dd></div><div><dt>팀</dt><dd>ARGUS 6인 팀</dd></div><div><dt>본인 기여</dt><dd>팀장<br>열화상 데이터 수집과 라벨링 자동화<br>YOLOX-S 학습과 Hailo-8 최적화<br>C++ 및 OpenMP 영상 전처리<br>다중 표적 추적과 가림 대응<br>시험 시나리오 설계와 비행 로그 분석</dd></div><div><dt>주요 구성</dt><dd>F450 / Raspberry Pi 5 / Hailo-8 / TE V2 Mini LWIR / PX4</dd></div><div><dt>팀 수상</dt><dd>최우수 프로젝트상<br>LIG D&amp;A, 한국전파진흥협회<br>2026.11.27</dd></div></dl>
+    <dl class="case-facts"><div><dt>기간</dt><dd>2026.09–2026.11</dd></div><div><dt>팀</dt><dd>ARGUS 6인 팀</dd></div><div><dt>담당 업무</dt><dd>팀장<br>열화상 데이터 수집과 라벨링 자동화<br>YOLOX-S 학습과 Hailo-8 최적화<br>C++ 및 OpenMP 영상 전처리<br>다중 표적 추적과 가림 대응<br>시험 시나리오 설계와 비행 로그 분석</dd></div><div><dt>주요 구성</dt><dd>F450 / Raspberry Pi 5 / Hailo-8 / TE V2 Mini LWIR / PX4</dd></div><div><dt>팀 수상</dt><dd>최우수 프로젝트상<br>LIG D&amp;A, 한국전파진흥협회<br>2026.11.27</dd></div></dl>
     <figure class="research-figure argus-platform-photo"><img src="../assets/images/argus-drone-platform.jpg?v=20261015" width="2400" height="1350" alt="잔디밭 위에 놓인 ARGUS 드론. 프롭 가드와 GPS를 단 F450 기체 위에 Raspberry Pi 5와 Hailo-8을 실었습니다" loading="lazy" decoding="async"><figcaption>프로젝트에 사용한 드론 플랫폼</figcaption></figure>
     <figure class="video-card argus-video-single" id="final-demo"><video muted playsinline controls preload="none" width="1920" height="1080" poster="../assets/images/argus-final-demo-preview.jpg?v=final1080" aria-label="ARGUS 드론의 실내외 비행 시험 영상. 기체 소개 뒤 실내 시가지와 야지 모형에서 전차를 탐지하고 추종하는 장면과 실외 흙바닥 비행장에서 전차를 추종하는 장면이 이어지고, 왼쪽 아래에 같은 시각의 지상 통제기 화면이 함께 표시됩니다"><source src="../assets/videos/argus-final-demo.mp4?v=final1080" type="video/mp4"></video><figcaption><strong>최종 실내외 비행 시험 (2분 31초)</strong><span><a href="https://youtu.be/GB71l8QeNUk" target="_blank" rel="noopener noreferrer" style="font-weight:700;text-decoration:underline;text-underline-offset:4px">YouTube에서 4K로 보기 ↗</a></span></figcaption></figure>
   </section>
@@ -52,7 +52,7 @@
 
   <section class="case-section"><div class="section-shell case-layout"><div><span class="case-section-label">03 / DETECTION</span><h2>열화상 탐지와 처리 최적화</h2></div><div class="case-body">
     <h3 class="argus-subheading">직접 수집한 열화상 데이터와 전처리 비교</h3>
-    <p>9월부터 11월까지 팀에서 열화상 프레임 <strong>41,227장</strong>을 수집했습니다. 옥상, 공원, 운동장 같은 실외 장소와 팀이 직접 만든 실내 시가지, 야지 모형에서 아침, 낮, 밤에 지상과 드론에서 RC 전차, 사람, 차량을 촬영했습니다. 저는 촬영에 참여하고 라벨링을 자동화했습니다. 처음 1,000장은 LLM으로 라벨 초안을 만들고, 그 뒤에는 학습한 모델을 X-AnyLabeling에 연결해 모델이 그린 상자를 고치는 방식으로 바꿨습니다. 팀은 3개 클래스의 이미지 <strong>34,155장</strong>을 공동 검수했습니다. 여기에 공개 열화상 데이터 HIT-UAV와 IndraEye에서 500장씩을 더해 학습 24,909장, 검증 3,415장, 시험 6,831장으로 나눴습니다.</p>
+    <p>9월부터 11월까지 팀원들과 열화상 이미지 <strong>41,227장</strong>을 수집했습니다. 옥상, 공원, 운동장 같은 실외 장소와 팀이 직접 만든 실내 시가지, 야지 모형에서 아침, 낮, 밤에 지상과 드론에서 RC 전차, 사람, 차량을 촬영했습니다. 저는 촬영에 참여하고 라벨링을 자동화했습니다. 처음 1,000장은 LLM으로 라벨 초안을 만들고, 그 뒤에는 학습한 모델을 X-AnyLabeling에 연결해 모델이 그린 상자를 고치는 방식으로 바꿨습니다. 팀은 3개 클래스의 이미지 <strong>34,155장</strong>을 공동 검수했습니다. 여기에 공개 열화상 데이터 HIT-UAV와 IndraEye에서 500장씩을 더해 학습 24,909장, 검증 3,415장, 시험 6,831장으로 나눴습니다.</p>
     <p>전처리 담당 팀원과 같은 원본 영상, 라벨, 학습 조건에서 Min-Max, CLAHE, Double Plateau를 비교했습니다. 각 전처리를 적용한 데이터로 모델을 학습하고 평가 이미지 4,107장에서 성능을 비교했습니다.</p>
     <p>Min-Max는 아주 뜨겁거나 차가운 점이 있으면 화면 전체의 대비가 낮아졌고, CLAHE는 풀밭 배경까지 강조해 전차를 놓치는 장면이 있었습니다. 탐지 정확도와 Raspberry Pi 5의 처리시간을 함께 고려해 Double Plateau를 선택했습니다.</p>
     <figure class="research-figure argus-plan-figure"><img src="../assets/images/argus-preprocess-compare.jpg?v=20261015b" width="1440" height="792" alt="같은 열화상 프레임을 Double Plateau, CLAHE, Min-Max로 변환해 탐지한 결과. 위쪽 야외 잔디 장면에서는 Min-Max만, 아래쪽 풀밭 장면에서는 CLAHE만 전차를 놓쳤습니다." decoding="async"><figcaption><strong>같은 프레임의 전처리 3종 비교</strong> 초록은 정답 박스, 빨강은 모델이 탐지한 박스와 신뢰도 점수(0.3 이상만 표시)입니다. 빨간 박스가 없는 칸은 모델이 전차를 놓친 경우입니다.</figcaption></figure>

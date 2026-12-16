@@ -11,7 +11,7 @@
   <link rel="alternate" hreflang="x-default" href="https://neberrein.github.io/projects/sensor-fusion.html">
   <meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:type" content="website"><meta property="og:title" content="Vehicle Tracking with Reinforcement Learning and Camera–LiDAR Fusion | Minjae Kwak"><meta property="og:description" content="Master’s research that selects observation candidates with a DQN and estimates vehicle state with an IMM filter."><meta property="og:url" content="https://neberrein.github.io/en/projects/sensor-fusion.html"><meta property="og:image" content="https://neberrein.github.io/assets/images/sensor-fusion-field.png">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../assets/site.css?readability=20260914&amp;v=project-navigation-20260913">
+  <link rel="stylesheet" href="../../assets/site.css?readability=20260914&amp;v=readable-20261217b">
   <link rel="stylesheet" href="../../assets/sensor-evidence.css?v=20261209-field-video">
   <script src="../../assets/site.js?v=languages-20261109b" defer></script>
   <link rel="stylesheet" href="../../assets/project-languages.css?v=20261109">
@@ -34,7 +34,7 @@
   </section>
 
   <section class="case-section"><div class="section-shell case-layout"><div><span class="case-section-label">01 / QUESTION</span><h2>Research question</h2></div><div class="case-body">
-    <p>Even with both a camera and a LiDAR, the accuracy of each observation method changed with occlusion, vehicle pose and sensor noise. The problem was not simply merging two sensors. At every time step, the tracker had to decide which observation to trust for the vehicle position.</p>
+    <p>Even with both a camera and a LiDAR, the accuracy of each observation method changed with occlusion, vehicle pose and sensor noise. At each step, the tracker had to select the most reliable observation for estimating the vehicle’s position.</p>
     <div class="issue-grid"><article><span>Occlusion</span><strong>Lost view of the target</strong><p>Other vehicles hide part or all of the target, degrading both camera and LiDAR observations</p></article><article><span>Pose change</span><strong>Different sides of the vehicle are visible</strong><p>Driving straight or turning, and the vehicle’s position relative to the sensors, keep changing which sides the LiDAR sees and where the image boundaries fall</p></article><article><span>Outliers</span><strong>One fixed method is fragile</strong><p>Always using the same corner calculation lets a bad observation carry into later tracking error</p></article><article><span>Constraint</span><strong>Monocular camera and 2D LiDAR only</strong><p>Vehicle state estimation had to be validated at a real intersection with just these two sensors</p></article></div>
   </div></div></section>
 

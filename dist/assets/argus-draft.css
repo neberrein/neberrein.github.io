@@ -25,7 +25,7 @@
 }
 
 .argus-page .case-body > p {
-  max-width:78ch;
+  max-width:100%;
   line-height:1.75;
 }
 
@@ -348,7 +348,7 @@
 }
 
 .argus-implementation-details > p {
-  max-width:78ch;
+  max-width:100%;
   margin-top:1rem;
   color:var(--slate);
   line-height:1.75;

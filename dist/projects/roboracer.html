@@ -11,7 +11,7 @@
   <link rel="alternate" hreflang="x-default" href="https://neberrein.github.io/projects/roboracer.html">
   <meta property="og:locale" content="ko_KR"><meta property="og:locale:alternate" content="en_US"><meta property="og:type" content="website"><meta property="og:title" content="IFAC 2026 RoboRacer | 곽민재"><meta property="og:description" content="라이다 장애물 인지와 Frenet 회피 경로 계획을 실차에 적용한 국제 자율주행 경주 프로젝트"><meta property="og:url" content="https://neberrein.github.io/projects/roboracer.html"><meta property="og:image" content="https://neberrein.github.io/assets/images/robo-track-side.jpg">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/site.css?readability=20260914&amp;v=project-navigation-20260913">
+  <link rel="stylesheet" href="../assets/site.css?readability=20260914&amp;v=readable-20261217b">
   <script src="../assets/site.js?v=languages-20261109b" defer></script>
   <link rel="stylesheet" href="../assets/project-languages.css?v=20261109">
 </head>
@@ -25,13 +25,13 @@
     <h1>IFAC 2026 RoboRacer 장애물 인지 및 회피 경로 계획</h1>
     <p class="case-subtitle">5인 팀에서 라이다 인지, Frenet 회피 경로 계획과 FSM을 구현하고 ROS 2 실차에 적용했습니다. 장애물 회피 구간에서는 충돌이 없었습니다. 팀은 56개 팀 중 16강에 진출했으며, 16강 경기에서 충돌 후 위치 추정이 중단된 원인을 분석했습니다.</p>
     <div class="headline-result"><strong>TOP 16</strong><span>국제 자율주행 경주<br>56개 팀 중 16강 진출</span></div>
-    <dl class="case-facts"><div><dt>대회</dt><dd>IFAC 2026, 부산 BEXCO</dd></div><div><dt>기간</dt><dd>2026.07–2026.08</dd></div><div><dt>본인 기여</dt><dd>라이다 인지, Frenet 회피 경로 계획, FSM</dd></div><div><dt>팀</dt><dd>MSCLAB 5인 팀</dd></div></dl>
+    <dl class="case-facts"><div><dt>대회</dt><dd>IFAC 2026, 부산 BEXCO</dd></div><div><dt>기간</dt><dd>2026.07–2026.08</dd></div><div><dt>담당 업무</dt><dd>라이다 인지, Frenet 회피 경로 계획, FSM</dd></div><div><dt>팀</dt><dd>MSCLAB 5인 팀</dd></div></dl>
     <figure class="detail-cover editorial-cover"><img decoding="async" src="../assets/images/robo-track-side.jpg" alt="Hokuyo 라이다와 온보드 연산장치를 탑재한 MSCLAB 경기 차량 측면"><figcaption>IFAC 2026 RoboRacer에 출전한 MSCLAB 경기 차량. Hokuyo UST-10LX, ASUS NUC 14 Pro와 VectorNav VN-300을 탑재했습니다.</figcaption></figure>
   </section>
 
   <section class="case-section"><div class="section-shell case-layout"><div><span class="case-section-label">01 / SYSTEM</span><h2>전체 시스템과 담당 범위</h2></div><div class="case-body">
     <p>IMU와 라이다 기반 위치 추정, 장애물 인지, 회피 경로 계획과 Pure Pursuit 제어로 이어지는 전체 시스템에서 <strong>장애물 회피 영역</strong>을 담당했습니다. 라이다 Perception, Frenet 로컬 플래너와 FSM을 구현해 라이다 점군이 들어온 뒤 회피 경로가 선택될 때까지의 판단 흐름을 구성했습니다.</p>
-    <p>위치 추정과 경로 추종 및 제어는 팀원이 담당했고, 저는 라이다 인지부터 회피 경로 선택까지를 담당했습니다.</p>
+    <p>저는 라이다 인지부터 회피 경로 선택까지 맡았고, 팀원들은 위치 추정과 경로 추종, 차량 제어를 맡았습니다.</p>
     <p>Perception과 Frenet Planner는 MATLAB에서 먼저 검증한 알고리즘을 Python으로 포팅해 ROS 2 실차 환경에 적용했으며, 실차 시험에서 발견한 문제를 해결하기 위한 추가 기능을 구현했습니다.</p>
     <figure class="research-figure architecture-figure"><img loading="lazy" decoding="async" src="../assets/images/robo-system-architecture-detailed.png" alt="IMU와 라이다, Cartographer 위치 추정, 장애물 인지, Frenet 경로 계획, Pure Pursuit, VESC와 차량 구동으로 이어지는 RoboRacer 시스템 구조"><figcaption>전체 차량 시스템. Cartographer 위치 추정과 Pure Pursuit 제어 사이에서 라이다 장애물 인지, Frenet 회피 경로 계획과 FSM을 담당했습니다.</figcaption></figure>
     <div class="ownership-strip" aria-label="본인 담당 장애물 회피 영역"><span>담당 1</span><strong>Perception</strong><p>라이다 점군 군집화, RANSAC 선분 추출, 벽과 장애물 구분</p><span>담당 2</span><strong>Frenet Planner</strong><p>회피 후보 생성, 충돌 검사, 비용 비교와 최종 경로 선택</p><span>담당 3</span><strong>FSM</strong><p>기준 경로 추종, 회피와 복구 모드의 전환 판단</p></div>
@@ -68,13 +68,13 @@
   </div></div></section>
 
   <section class="case-section"><div class="section-shell case-layout"><div><span class="case-section-label">07 / TROUBLESHOOTING</span><h2>실차에서 생긴 문제</h2></div><div class="case-body">
-    <div class="failure-grid"><article><span>01 / 유령 벽</span><h3>끊긴 펜스가 하나의 벽으로 연결</h3><p>서로 떨어진 펜스가 하나의 RANSAC 선분으로 연결돼 실제 열린 통로까지 막힌 것으로 판단했습니다.</p><strong>인라이어 간 간격이 큰 지점에서 선분을 분할하는 MaxInlierGap 추가</strong></article><article><span>02 / 안전영역</span><h3>벽까지 장애물처럼 크게 확장하자 통로가 사라졌다</h3><p>벽과 장애물에 같은 안전 여유를 적용하면 좁은 트랙에서 실제로 통과 가능한 공간까지 막혔습니다.</p><strong>벽 0.10 m, 장애물 0.24 m로 차등 적용</strong></article><article><span>03 / 스치는 궤적</span><h3>계산상 유효한 경로가 실차에서는 부딪혔다</h3><p>장애물 안전영역을 거의 스치도록 지나가는 후보는 계산상 유효했지만 실제 차량의 추종 오차 때문에 충돌했습니다.</p><strong>최소 여유 0.05 m 이상인 후보가 있으면 그 후보군에서만 최저비용 경로 선택</strong><small>MinimumClearance 기반 2단계 선택</small></article><article><span>04 / 반복 실패</span><h3>차량이 정지한 채 경로 생성 실패를 반복</h3><p>경로 생성 실패가 반복되면 같은 위치에서 같은 실패를 이어갔습니다.</p><strong>연속 실패를 감지해 EMERGENCY 복구 로직 구현</strong></article></div>
+    <div class="failure-grid"><article><span>01 / 유령 벽</span><h3>끊긴 펜스가 하나의 벽으로 연결</h3><p>서로 떨어진 펜스가 하나의 RANSAC 선분으로 연결돼 실제 열린 통로까지 막힌 것으로 판단했습니다.</p><strong>인라이어 간 간격이 큰 지점에서 선분을 분할하는 MaxInlierGap 추가</strong></article><article><span>02 / 안전영역</span><h3>벽까지 장애물처럼 크게 확장하자 통로가 사라졌다</h3><p>벽과 장애물에 같은 안전 여유를 적용하면 좁은 트랙에서 실제로 통과 가능한 공간까지 막혔습니다.</p><strong>벽 0.10 m, 장애물 0.24 m로 차등 적용</strong></article><article><span>03 / 스치는 궤적</span><h3>계산상 유효한 경로가 실차에서는 부딪혔다</h3><p>장애물 안전영역을 거의 스치도록 지나가는 후보는 계산상 유효했지만 실제 차량의 추종 오차 때문에 충돌했습니다.</p><strong>최소 여유 0.05 m 이상인 후보가 있으면 그 후보군에서만 최저비용 경로 선택</strong><small>MinimumClearance 기반 2단계 선택</small></article><article><span>04 / 반복 실패</span><h3>차량이 정지한 채 경로 생성 실패를 반복</h3><p>차량이 멈추면 주변 조건이 달라지지 않아 경로를 다시 계산해도 같은 지점에서 실패했습니다.</p><strong>연속 실패를 감지해 EMERGENCY 복구 로직 구현</strong></article></div>
   </div></div></section>
 
   <section class="case-section alt-section"><div class="section-shell case-layout"><div><span class="case-section-label">08 / RESULT</span><h2>경기 결과와 실패 분석</h2></div><div class="case-body">
     <div class="result-callout"><strong>16강</strong><div><h3>56개 팀 참가 국제 자율주행 경주</h3><p>2026년 8월 24–27일, 부산 BEXCO</p></div></div>
     <div class="decision-strip"><article><span>회피 동작 구간</span><strong>충돌 0회</strong></article><article><span>16강 경기</span><strong>충돌 이후 위치 추정 실패로 주행 중단</strong></article></div>
-    <figure class="research-figure robo-team-figure"><img loading="lazy" decoding="async" src="../assets/images/robo-team-result.jpg" alt="IFAC 2026 RoboRacer에 출전한 MSCLAB 팀의 단체사진"><figcaption>MSCLAB 5인 팀으로 IFAC 2026 RoboRacer에 출전해 56개 팀 중 16강에 진출했습니다. 본인은 사진 왼쪽에서 두 번째로 MSCLAB 팻말을 들고 있습니다.</figcaption></figure>
+    <figure class="research-figure robo-team-figure"><img loading="lazy" decoding="async" src="../assets/images/robo-team-result.jpg" alt="IFAC 2026 RoboRacer에 출전한 MSCLAB 팀의 단체사진"><figcaption>IFAC 2026 RoboRacer에 함께 출전한 MSCLAB 팀원들입니다. 저는 왼쪽에서 두 번째에 서서 MSCLAB 팻말을 들고 있습니다.</figcaption></figure>
     <h3>충돌 이후 위치 추정 실패</h3>
     <div class="robo-failure-flow" aria-label="충돌 이후 위치 추정 실패가 경로 추종에 미친 영향"><article><span>01</span><strong>충돌</strong></article><b aria-hidden="true">→</b><article><span>02</span><strong>Cartographer pose 추정 붕괴</strong></article><b aria-hidden="true">→</b><article><span>03</span><strong>기준 경로상의 차량 위치 계산 불가</strong></article><b aria-hidden="true">→</b><article><span>04</span><strong>위치 기반 경로 생성과 경로 추종을 지속하지 못함</strong></article></div>
     <div class="robo-recovery-trial" aria-label="대회 후 시도한 위치 추정 전환"><span>대회 후 개선 시도</span><strong>Particle Filter 기반 초기 위치 추정 → Cartographer 재전환</strong><p>대회 후 연구실에서 Particle Filter로 초기 위치를 다시 추정한 뒤 Cartographer로 전환해 경로 추종을 재개하는 복구 방식을 구현하고 시험했습니다.</p></div>

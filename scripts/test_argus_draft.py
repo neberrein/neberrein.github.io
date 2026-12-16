@@ -16,7 +16,8 @@ class ArgusPageTests(unittest.TestCase):
         home = (DIST / 'index.html').read_text(encoding='utf-8')
         self.assertIn('<meta name="robots" content="noindex,follow">', page)
         self.assertIn('data-project-status="completed"', page)
-        self.assertIn('argus-draft-badge">완료</span>', page)
+        self.assertNotIn('argus-draft-badge">완료</span>', page)
+        self.assertIn('argus-award-badge', page)
         self.assertIn('projects/argus-drone.html', home)
         self.assertIn('rel="canonical"', page)
         self.assertIn('og:url', page)
@@ -24,7 +25,7 @@ class ArgusPageTests(unittest.TestCase):
 
     def test_completed_project_describes_verified_results(self):
         page = PAGE.read_text(encoding='utf-8')
-        for text in ('ARGUS 6인 팀', '팀장', 'YOLOX 학습', 'Hailo NPU',
+        for text in ('ARGUS 6인 팀', '팀장', 'YOLOX-S 학습', 'Hailo-8',
                      'AI-powered Real-time Ground Object UAV Surveillance', '검증 결과'):
             self.assertIn(text, page)
         for unsupported in ('실기체 검증을 완료', '탐지 정확도 달성', 'FPS를 달성', '자율 추종에 성공'):

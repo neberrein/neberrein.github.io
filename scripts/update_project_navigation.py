@@ -56,7 +56,7 @@ LANGUAGES = {
 }
 NAV = re.compile(r'<nav\b[^>]*>.*?</nav\s*>', re.S | re.I)
 CLASS = re.compile(r'\bclass=["\']([^"\']+)["\']', re.I)
-CSS_VERSION = 'project-navigation-20260913'
+CSS_VERSION = 'readable-20261217b'
 LANGUAGE_CSS_VERSION = '20261109'
 SCRIPT_VERSION = 'languages-20261109b'
 
