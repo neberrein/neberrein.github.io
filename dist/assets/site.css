@@ -993,6 +993,7 @@ a.publication:hover strong, a.publication:focus-visible strong { color: #9ed0ff;
 .portfolio-home .project-table-head,.portfolio-home .project-row { grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.25fr) minmax(0,1.05fr) 32px; }
 .portfolio-home .project-row { cursor:pointer; }
 .portfolio-home .project-row > span { min-width:0; }
+.portfolio-home .project-row > span, .portfolio-home .proof-strip dd { word-break:keep-all; overflow-wrap:break-word; }
 .portfolio-home .project-row strong { word-break:keep-all; overflow-wrap:break-word; transition:color .18s ease; }
 .portfolio-home .project-row > .project-row-arrow { display:block; justify-self:end; color:#c2cdd2; font-size:1.15rem; line-height:1.5; transition:transform .18s ease, color .18s ease; }
 .portfolio-home .project-row:hover,.portfolio-home .project-row:focus-visible { background:rgba(255,255,255,.045); }
@@ -1042,7 +1043,8 @@ a.publication:hover strong, a.publication:focus-visible strong { color: #9ed0ff;
 
 /* Evidence-first results and natural Korean wrapping. */
 .case-layout > *, .case-body { min-width:0; }
-.case-section h2, .case-section h3, .editorial-heading h2, .next-project strong {
+.case-section h2, .case-section h3, .editorial-heading h2, .next-project strong,
+.selected-case h3, .selected-case p, .editorial-heading p {
   word-break:keep-all;
   overflow-wrap:break-word;
   text-wrap:balance;

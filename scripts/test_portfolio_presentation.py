@@ -141,7 +141,7 @@ class PresentationTests(unittest.TestCase):
         self.assertNotIn('실제 플랫폼에 연결해', home)
         self.assertIn('센서융합부터 경로 계획, 임베디드 SW까지<br>구현하고 실제 환경에서 검증했습니다', home)
         self.assertNotIn('DVO/Hybrid', home)
-        self.assertIn('ROS 2와 Gazebo에서 DVO 시뮬레이션 24개 조건 비교', home)
+        self.assertIn('ROS 2와 Gazebo DVO 시뮬레이션 24개 조건 중 15개에서 최종 회피', home)
         mosaic = (DIST / 'projects/mosaic-c2.html').read_text(encoding='utf-8')
         for page in (home, mosaic):
             self.assertIn('2026.07.17–2026.07.24', page)
