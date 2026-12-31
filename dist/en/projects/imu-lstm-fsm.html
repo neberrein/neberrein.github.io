@@ -11,8 +11,8 @@
   <link rel="alternate" hreflang="x-default" href="https://neberrein.github.io/projects/imu-lstm-fsm.html">
   <meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:type" content="website"><meta property="og:title" content="IMU-Based LSTM-FSM Driving-State Classification | Minjae Kwak"><meta property="og:description" content="Field research that classifies forward, reverse and stationary states from IMU time series alone, without internal vehicle signals."><meta property="og:url" content="https://neberrein.github.io/en/projects/imu-lstm-fsm.html"><meta property="og:image" content="https://neberrein.github.io/assets/images/imu-lstm-fsm-pipeline.png">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../assets/site.css?readability=20260914&amp;v=readable-20261217b">
-  <script src="../../assets/site.js?v=languages-20261109b" defer></script>
+  <link rel="stylesheet" href="../../assets/site.css?readability=20260914&amp;v=readable-20261231">
+  <script src="../../assets/site.js?v=sections-20261231" defer></script>
   <link rel="stylesheet" href="../../assets/project-languages.css?v=20261109">
 </head>
 <body class="imu-module-page">
@@ -24,7 +24,7 @@
     <p class="case-label">MINISTRY OF SCIENCE AND ICT R&amp;D, OFF-ROAD NAVIGATION</p>
     <h1>IMU-based driving-state classification with LSTM and FSM</h1>
     <p class="case-subtitle">I developed the driving state classifier for the navigation system. I prepared and labeled IMU data, trained the LSTM and integrated the module with ROS. I designed the FSM to prevent brief classification errors from triggering state changes. In field tests on a semi-autonomous tractor, the module classified forward, reverse and stationary states with a mean F1-score of 99.50%.</p>
-    <aside class="credential-panel" aria-label="Government-funded R&amp;D project"><div><span>Government-funded R&amp;D project</span><strong title="오프로드 자율주행을 위한 제어이론과 기계학습 융합 기반 항법 시스템 개발">Navigation system for off-road autonomous driving combining control theory and machine learning</strong></div><dl><div><dt>Participation</dt><dd>2024.06–2025.08</dd></div><div><dt>Role</dt><dd>Student Researcher</dd></div><div><dt>My module</dt><dd>Driving-state classification</dd></div><div><dt>Test platform</dt><dd>Semi-autonomous agricultural tractor</dd></div></dl></aside>
+    <aside class="credential-panel" aria-label="Government-funded R&amp;D project"><div><span>Government-funded R&amp;D project</span><strong title="오프로드 자율주행을 위한 제어이론과 기계학습 융합 기반 항법 시스템 개발">Navigation system for off-road autonomous driving combining control theory and machine learning</strong></div><dl><div><dt>Participation</dt><dd>Jun 2024–Aug 2025</dd></div><div><dt>Role</dt><dd>Student Researcher</dd></div><div><dt>My module</dt><dd>Driving-state classification</dd></div><div><dt>Test platform</dt><dd>Semi-autonomous agricultural tractor</dd></div></dl></aside>
     <dl class="case-facts"><div><dt>Input</dt><dd>IMU 3-axis acceleration and 3-axis angular rate</dd></div><div><dt>My contribution</dt><dd>LSTM training, FSM design, real-time ROS integration, field testing</dd></div><div><dt>Field testing</dt><dd>Semi-autonomous tractor</dd></div><div><dt>Publication</dt><dd>Co-author, Measurement (2026)</dd></div></dl>
   </section>
 
@@ -46,7 +46,7 @@
   </div></div></section>
 
   <section class="case-section alt-section"><div class="section-shell case-layout"><div><span class="case-section-label">04 / FIELD TEST</span><h2>Field experiments</h2></div><div class="case-body">
-    <div class="media-pair"><figure class="research-figure"><svg class="imu-hardware-figure" viewBox="0 0 944 452" role="img" aria-label="Tractor used in field tests with the IMU, GPS and Raspberry Pi 4 sensor setup"><image href="../../assets/images/imu-hardware-labeled.png" width="944" height="452"/><rect x="733" y="132" width="183" height="43" fill="white"/><text x="824" y="161" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="red">Raspberry Pi 4</text></svg><figcaption>Semi-autonomous tractor used in field tests, with the IMU, GPS and Raspberry Pi 4 sensor system</figcaption></figure><figure class="research-figure"><img loading="lazy" decoding="async" src="../../assets/images/imu-farm-road-field.png" alt="Tractor driving tests on a farm road and in a field"><figcaption>Field-test environment on farm roads and fields</figcaption></figure></div>
+    <div class="media-pair"><figure class="research-figure"><img class="imu-hardware-figure" loading="lazy" decoding="async" src="../../assets/images/imu-hardware-paper.jpg" width="1418" height="652" alt="Tractor used in field tests with the IMU, GPS and Raspberry Pi 4 sensor setup"><figcaption>Semi-autonomous tractor used in field tests, with the IMU, GPS and Raspberry Pi 4 sensor system</figcaption></figure><figure class="research-figure"><img loading="lazy" decoding="async" src="../../assets/images/imu-farm-road-field.png" alt="Tractor driving tests on a farm road and in a field"><figcaption>Field-test environment on farm roads and fields</figcaption></figure></div>
     <p class="method-note">GPS was used to validate the position of the full navigation system. The driving-state classifier used only the IMU as input.</p>
   </div></div></section>
 

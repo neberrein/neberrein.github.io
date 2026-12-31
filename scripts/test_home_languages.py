@@ -169,7 +169,7 @@ class HomeLanguagesTests(unittest.TestCase):
             'manta.html': ('A*', 'DVO', '24', 'PN'),
             'rgb-classification.html': ('99.91%', '2,106'),
             'crosswalk-gap.html': ('15.33 m', '16.16 m', '3.27 s', '3.93 s', '916', '675', '241'),
-            'mosaic-c2.html': ('2026.07.17–2026.07.24',),
+            'mosaic-c2.html': ('Jul 17–24, 2026',),
         }
         for name, values in facts.items():
             page = (DIST / 'en/projects' / name).read_text(encoding='utf-8')

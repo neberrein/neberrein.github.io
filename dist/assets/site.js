@@ -28,6 +28,54 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
+// Long project pages: list the sections under the hero so readers can jump.
+const caseSections = [...document.querySelectorAll('.case-section')];
+// A page that already carries its own jump links keeps those instead.
+if (caseSections.length >= 3 && !document.querySelector('.case-section-nav')) {
+  const toc = document.createElement('nav');
+  toc.className = 'case-toc section-shell';
+  toc.setAttribute('aria-label', englishPage ? 'Sections' : '목차');
+  const tocLabel = document.createElement('span');
+  tocLabel.textContent = englishPage ? 'Sections' : '목차';
+  const tocList = document.createElement('ol');
+  caseSections.forEach((section, index) => {
+    const heading = section.querySelector('h2');
+    if (!heading) return;
+    if (!section.id) section.id = `section-${index + 1}`;
+    const number = (section.querySelector('.case-section-label')?.textContent.match(/\d+/) || [])[0];
+    const link = document.createElement('a');
+    link.href = `#${section.id}`;
+    if (number) {
+      const badge = document.createElement('b');
+      badge.textContent = number;
+      link.append(badge);
+    }
+    link.append(` ${heading.textContent.trim()}`);
+    const item = document.createElement('li');
+    item.append(link);
+    tocList.append(item);
+  });
+  if (tocList.children.length >= 3) {
+    toc.append(tocLabel, tocList);
+    caseSections[0].before(toc);
+  }
+}
+
+// Every page: a button back to the top once the reader has scrolled away.
+const toTop = document.createElement('button');
+toTop.type = 'button';
+toTop.className = 'to-top';
+toTop.setAttribute('aria-label', englishPage ? 'Back to top' : '맨 위로');
+toTop.textContent = '↑';
+toTop.addEventListener('click', () => {
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+});
+document.body.append(toTop);
+const syncToTop = () => toTop.classList.toggle('is-visible', window.scrollY > window.innerHeight * 1.2);
+window.addEventListener('scroll', syncToTop, { passive: true });
+syncToTop();
+
 // Images without fixed heights can grow after a jump to #section and push the
 // section down. Realign when the page height changes until the reader scrolls.
 const keepHashTarget = (onLoad = false) => {
