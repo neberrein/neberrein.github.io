@@ -99,6 +99,28 @@ class HomeLanguagesTests(unittest.TestCase):
                     target /= 'index.html'
                 self.assertTrue(target.is_file(), control['href'])
 
+    def test_every_page_has_a_complete_share_card(self):
+        pages = [('ko', DIST / 'index.html', ''), ('en', DIST / 'en/index.html', '')] + list(detail_pages())
+        for lang, path, _ in pages:
+            page = Page(path)
+            image = page.meta('og:image')
+            self.assertEqual(len(image), 1, path)
+            self.assertEqual(page.meta('twitter:image'), image, path)
+            self.assertEqual(page.meta('twitter:card'), ['summary_large_image'], path)
+            self.assertEqual(page.meta('twitter:title'), page.meta('og:title'), path)
+            self.assertEqual(page.meta('twitter:description'), page.meta('og:description'), path)
+            self.assertEqual((page.meta('og:image:width'), page.meta('og:image:height')), (['1200'], ['630']), path)
+            alt = page.meta('og:image:alt')
+            self.assertEqual(len(alt), 1, path)
+            self.assertEqual(page.meta('twitter:image:alt'), alt, path)
+            self.assertEqual(bool(HANGUL.search(alt[0])), lang == 'ko', path)
+            data = (DIST / image[0].removeprefix(SITE + '/')).read_bytes()
+            self.assertIn(data[:3], (b'\x89PN', b'\xff\xd8\xff'), image[0])
+            self.assertLess(len(data), 400_000, image[0])
+            if data[:3] == b'\x89PN':
+                self.assertEqual((int.from_bytes(data[16:20], 'big'), int.from_bytes(data[20:24], 'big')), (1200, 630), image[0])
+        self.assertNotEqual(Page(DIST / 'index.html').meta('og:image'), Page(DIST / 'en/index.html').meta('og:image'))
+
     def test_detail_pages_mirror_structure_and_indexing(self):
         for name in PROJECTS:
             ko, en = Page(DIST / 'projects' / name), Page(DIST / 'en/projects' / name)

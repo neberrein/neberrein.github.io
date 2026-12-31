@@ -26,6 +26,6 @@ GitHub 사용자 이름과 동일한 `<username>.github.io` 저장소의 `main` 
 
 ## 공유 이미지와 표현 검사
 
-`scripts/build_profile_share.ps1`은 Windows의 맑은 고딕과 원본 프로필 사진으로 1200×630 JPEG 공유 카드를 생성합니다. 사진은 전체가 보이도록 축소 배치하며 얼굴을 재생성하거나 보정하지 않습니다. 배포 이미지는 `dist/assets/og/profile-share.jpg`입니다.
+`scripts/build_profile_share.ps1`은 Windows의 맑은 고딕과 원본 프로필 사진으로 1200×630 JPEG 공유 카드를 생성합니다. 사진은 전체가 보이도록 축소 배치하며 얼굴을 재생성하거나 보정하지 않습니다. 배포 이미지는 `dist/assets/og/profile-share.jpg`(한국어)와 `dist/assets/og/profile-share-en.jpg`(영어)입니다. `scripts/build_share_cards.ps1`은 프로젝트 페이지용 1200×630 공유 이미지를 만듭니다. 본문에 쓰인 사진과 그림을 가운데 기준으로 맞추고, 횡단보도와 RGB 페이지의 한국어 카드는 영어 카드의 그림에 한국어 문구를 다시 그립니다. ARGUS 카드는 상세 페이지 첫 화면을 1200×630으로 캡처한 것입니다.
 
-`python scripts/test_portfolio_presentation.py`는 공유 메타 태그의 중복·일치, JPEG 크기, 메인 섹션 번호와 STM32 본문 종결을 검사합니다. 배포 과정에서도 실행합니다.
+`python scripts/test_portfolio_presentation.py`는 공유 메타 태그의 중복과 일치, JPEG 크기, 메인 섹션 번호와 STM32 본문 종결을 검사합니다. 배포 과정에서도 실행합니다.
