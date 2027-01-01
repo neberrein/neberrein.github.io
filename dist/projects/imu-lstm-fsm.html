@@ -11,8 +11,8 @@
   <link rel="alternate" hreflang="x-default" href="https://neberrein.github.io/projects/imu-lstm-fsm.html">
   <meta property="og:locale" content="ko_KR"><meta property="og:locale:alternate" content="en_US"><meta property="og:type" content="website"><meta property="og:title" content="IMU 기반 LSTM-FSM 주행 상태 판별 | 곽민재"><meta property="og:description" content="차량 내부 신호 없이 IMU 시계열로 전진, 후진, 정지를 판별한 실차 연구"><meta property="og:url" content="https://neberrein.github.io/projects/imu-lstm-fsm.html"><meta property="og:image" content="https://neberrein.github.io/assets/og/imu-lstm-fsm.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="IMU 시계열을 LSTM과 FSM으로 처리해 주행 상태를 판별하는 구조도"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="IMU 기반 LSTM-FSM 주행 상태 판별 | 곽민재"><meta name="twitter:description" content="차량 내부 신호 없이 IMU 시계열로 전진, 후진, 정지를 판별한 실차 연구"><meta name="twitter:image" content="https://neberrein.github.io/assets/og/imu-lstm-fsm.png"><meta name="twitter:image:alt" content="IMU 시계열을 LSTM과 FSM으로 처리해 주행 상태를 판별하는 구조도">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/site.css?readability=20260914&amp;v=readable-20261231">
-  <script src="../assets/site.js?v=sections-20261231" defer></script>
+  <link rel="stylesheet" href="../assets/site.css?readability=20260914&amp;v=readable-20270101">
+  <script src="../assets/site.js?v=sections-20270101" defer></script>
   <link rel="stylesheet" href="../assets/project-languages.css?v=20261109">
 </head>
 <body class="imu-module-page">
@@ -34,19 +34,19 @@
   </div></div></section>
 
   <section class="case-section alt-section"><div class="section-shell case-layout"><div><span class="case-section-label">02 / OBSERVATION</span><h2>상태 전환에서 찾은 단서</h2></div><div class="case-body">
-    <figure class="research-figure"><img src="../assets/images/imu-transition-signal.png" alt="전진과 후진 시작 순간의 IMU x축 가속도 차이"><figcaption>IMU x축 가속도. 등속 주행에서는 전진과 후진이 비슷하지만 출발 순간 가속도 부호가 반대로 나타남</figcaption></figure>
+    <figure class="research-figure"><img src="../assets/images/imu-transition-signal.png" width="1197" height="464" alt="전진과 후진 시작 순간의 IMU x축 가속도 차이"><figcaption>IMU x축 가속도. 등속 주행에서는 전진과 후진이 비슷하지만 출발 순간 가속도 부호가 반대로 나타남</figcaption></figure>
     <ul class="noun-list"><li><strong>등속 구간</strong>가속도와 각속도 파형의 중첩으로 방향 판별 근거 부족</li><li><strong>출발 구간</strong>전진 시작과 후진 시작의 x축 가속도 부호 차이 확인</li><li><strong>문제 재정의</strong>현재 파형 분류가 아닌 상태 전환 시퀀스 인식으로 전환</li></ul>
   </div></div></section>
 
   <section class="case-section"><div class="section-shell case-layout"><div><span class="case-section-label">03 / DESIGN</span><h2>LSTM-FSM 결합</h2></div><div class="case-body">
-    <figure class="research-figure framework-figure"><img src="../assets/images/imu-lstm-fsm-pipeline.png" alt="IMU 가속도와 각속도 시퀀스를 LSTM과 FSM으로 처리하는 주행 상태 판별 구조"><figcaption>IMU 3축 가속도, 3축 각속도 시퀀스 → LSTM 동적 상태 분류 → Finite State Machine 기반 전진, 후진, 정지 판정</figcaption></figure>
+    <figure class="research-figure framework-figure"><img src="../assets/images/imu-lstm-fsm-pipeline.png" width="1213" height="604" alt="IMU 가속도와 각속도 시퀀스를 LSTM과 FSM으로 처리하는 주행 상태 판별 구조"><figcaption>IMU 3축 가속도, 3축 각속도 시퀀스 → LSTM 동적 상태 분류 → Finite State Machine 기반 전진, 후진, 정지 판정</figcaption></figure>
     <div class="decision-strip"><article><span>입력</span><strong>IMU 가속도, 각속도 시퀀스</strong></article><article><span>LSTM</span><strong>정지, 이동, 전진 시작, 후진 시작 분류</strong></article><article><span>FINITE STATE MACHINE</span><strong>이전 상태와 출발 이벤트 연결</strong></article><article><span>출력</span><strong>전진, 후진, 정지 지속 상태</strong></article></div>
     <p class="method-note">전진과 후진은 등속 구간의 파형만으로 구분하기 어려웠습니다. LSTM이 출발 순간의 시간 패턴을 찾고, FSM이 그 이벤트를 이후의 지속 상태로 유지하도록 역할을 분리했습니다.</p>
     <p>비교 모델인 SVM과 RF는 FSM 없이 사용했을 때 후진 F1-score가 약 10–37%에 머물렀지만, FSM을 결합하면 98% 이상으로 개선됐습니다. 순간 분류 결과뿐 아니라 이전 상태와 상태 전환 조건을 함께 보는 구조가 중요하다는 것을 확인했습니다.</p>
   </div></div></section>
 
   <section class="case-section alt-section"><div class="section-shell case-layout"><div><span class="case-section-label">04 / FIELD TEST</span><h2>실차 실험</h2></div><div class="case-body">
-    <div class="media-pair"><figure class="research-figure"><img class="imu-hardware-figure" loading="lazy" decoding="async" src="../assets/images/imu-hardware-paper.webp" width="1418" height="652" alt="실차 시험에 사용한 트랙터와 IMU GPS Raspberry Pi 4 센서 구성"><figcaption>실차 시험에 사용한 반자율주행 트랙터와 IMU, GPS, Raspberry Pi 4 센서 시스템</figcaption></figure><figure class="research-figure"><img loading="lazy" decoding="async" src="../assets/images/imu-farm-road-field.webp" alt="농로와 농지에서 수행한 트랙터 주행시험"><figcaption>농로와 농지에서 수행한 실차 검증 환경</figcaption></figure></div>
+    <div class="media-pair"><figure class="research-figure"><img class="imu-hardware-figure" loading="lazy" decoding="async" src="../assets/images/imu-hardware-paper.webp" width="1418" height="652" alt="실차 시험에 사용한 트랙터와 IMU GPS Raspberry Pi 4 센서 구성"><figcaption>실차 시험에 사용한 반자율주행 트랙터와 IMU, GPS, Raspberry Pi 4 센서 시스템</figcaption></figure><figure class="research-figure"><img loading="lazy" decoding="async" src="../assets/images/imu-farm-road-field.webp" width="895" height="434" alt="농로와 농지에서 수행한 트랙터 주행시험"><figcaption>농로와 농지에서 수행한 실차 검증 환경</figcaption></figure></div>
     <p class="method-note">GPS는 전체 항법 시스템의 위치 검증에 사용했으며, 주행 상태 판별 모듈의 입력에는 IMU만 사용했습니다.</p>
   </div></div></section>
 

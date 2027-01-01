@@ -121,6 +121,24 @@ class HomeLanguagesTests(unittest.TestCase):
                 self.assertEqual((int.from_bytes(data[16:20], 'big'), int.from_bytes(data[20:24], 'big')), (1200, 630), image[0])
         self.assertNotEqual(Page(DIST / 'index.html').meta('og:image'), Page(DIST / 'en/index.html').meta('og:image'))
 
+    def test_media_reserves_space_and_defers_video_downloads(self):
+        pages = [DIST / 'index.html', DIST / 'en/index.html']
+        pages += [DIST / folder / name for name in PROJECTS for folder in ('projects', 'en/projects')]
+        for path in pages:
+            for tag, attrs in Page(path).tags:
+                # The MANTA result figures are written by scripts/build_manta_dvo.py.
+                if tag == 'img' and 'generated/manta' not in attrs.get('src', ''):
+                    self.assertTrue(attrs.get('width', '').isdigit() and attrs.get('height', '').isdigit(), f"{path}: {attrs.get('src')}")
+                if tag == 'video':
+                    self.assertTrue(attrs.get('poster'), path)
+                    # site.js starts data-autoplay clips only when they come near the viewport.
+                    self.assertNotIn('autoplay', attrs, path)
+                    if path.name != 'manta.html':
+                        self.assertEqual(attrs.get('preload'), 'none', path)
+        script = (DIST / 'assets/site.js').read_text(encoding='utf-8')
+        self.assertIn('video[data-autoplay]', script)
+        self.assertIn(':where(img[width][height]) { height:auto; }', (DIST / 'assets/site.css').read_text(encoding='utf-8'))
+
     def test_page_images_exist_and_stay_light(self):
         pages = [DIST / 'index.html', DIST / 'en/index.html']
         pages += [DIST / folder / name for name in PROJECTS for folder in ('projects', 'en/projects')]

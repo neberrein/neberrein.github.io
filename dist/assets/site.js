@@ -211,9 +211,12 @@ syncGroups.forEach((videos) => {
   tryAutoplayGroup();
 });
 
-const autoplayVideos = [...document.querySelectorAll('video[autoplay]')];
+// Clips marked data-autoplay are not downloaded until they come near the viewport.
+const autoplayVideos = [...document.querySelectorAll('video[data-autoplay], video[autoplay]')];
+const canObserveVideos = 'IntersectionObserver' in window;
+const nearbyVideos = new WeakSet();
 const playMuted = (video) => {
-  if (reduceMotion) return;
+  if (reduceMotion || (canObserveVideos && !nearbyVideos.has(video))) return;
   video.muted = true;
   video.defaultMuted = true;
   video.play().catch(() => {});
@@ -235,16 +238,18 @@ autoplayVideos.forEach((video) => {
   video.addEventListener('canplay', () => playMuted(video), { once: true });
 });
 
-if ('IntersectionObserver' in window) {
+if (canObserveVideos) {
   const videoObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       const video = entry.target;
-      if (entry.isIntersecting && !reduceMotion) {
+      if (entry.isIntersecting) {
+        nearbyVideos.add(video);
         playMuted(video);
       } else {
+        nearbyVideos.delete(video);
         video.pause();
       }
     });
-  }, { threshold: 0.25 });
+  }, { rootMargin: '200px 0px' });
   autoplayVideos.forEach((video) => videoObserver.observe(video));
 }

@@ -1321,3 +1321,5 @@ a.publication:hover strong, a.publication:focus-visible strong { color: #9ed0ff;
 }
 @media (prefers-reduced-motion: reduce) { .to-top { transition:none; } }
 @media print { .case-toc, .to-top { display:none; } }
+/* Width and height attributes only reserve space while an image loads; the layout rules still set the size. */
+:where(img[width][height]) { height:auto; }

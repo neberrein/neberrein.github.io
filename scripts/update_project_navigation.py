@@ -56,9 +56,9 @@ LANGUAGES = {
 }
 NAV = re.compile(r'<nav\b[^>]*>.*?</nav\s*>', re.S | re.I)
 CLASS = re.compile(r'\bclass=["\']([^"\']+)["\']', re.I)
-CSS_VERSION = 'readable-20261231'
+CSS_VERSION = 'readable-20270101'
 LANGUAGE_CSS_VERSION = '20261109'
-SCRIPT_VERSION = 'sections-20261231'
+SCRIPT_VERSION = 'sections-20270101'
 
 
 def classes(tag):
