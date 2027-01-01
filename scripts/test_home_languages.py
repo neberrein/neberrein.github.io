@@ -121,6 +121,22 @@ class HomeLanguagesTests(unittest.TestCase):
                 self.assertEqual((int.from_bytes(data[16:20], 'big'), int.from_bytes(data[20:24], 'big')), (1200, 630), image[0])
         self.assertNotEqual(Page(DIST / 'index.html').meta('og:image'), Page(DIST / 'en/index.html').meta('og:image'))
 
+    def test_every_page_is_indexable_and_listed_in_the_sitemap(self):
+        sitemap = (DIST / 'sitemap.xml').read_text(encoding='utf-8')
+        urls = re.findall(r'<loc>([^<]+)</loc>', sitemap)
+        expected = [SITE + '/', SITE + '/en/']
+        for name in PROJECTS:
+            expected += [f'{SITE}/projects/{name}', f'{SITE}/en/projects/{name}']
+        self.assertEqual(sorted(urls), sorted(expected))
+        pages = [DIST / 'index.html', DIST / 'en/index.html']
+        pages += [DIST / folder / name for name in PROJECTS for folder in ('projects', 'en/projects')]
+        for path in pages:
+            page = Page(path)
+            self.assertEqual(page.meta('robots'), [], path)
+            canonical = [a.get('href') for tag, a in page.tags if tag == 'link' and a.get('rel') == 'canonical']
+            self.assertEqual(len(canonical), 1, path)
+            self.assertIn(canonical[0], urls, path)
+
     def test_detail_pages_mirror_structure_and_indexing(self):
         for name in PROJECTS:
             ko, en = Page(DIST / 'projects' / name), Page(DIST / 'en/projects' / name)
@@ -200,7 +216,6 @@ class HomeLanguagesTests(unittest.TestCase):
         imu = (DIST / 'en/projects/imu-lstm-fsm.html').read_text(encoding='utf-8')
         self.assertNotIn('99.52', imu)
         argus = (DIST / 'en/projects/argus-drone.html').read_text(encoding='utf-8')
-        self.assertIn('<meta name="robots" content="noindex,follow">', argus)
         self.assertIn('data-project-status="completed"', argus)
         self.assertNotIn('separate demo', argus.lower())
 

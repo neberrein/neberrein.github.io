@@ -11,17 +11,17 @@ PAGE = DIST / 'projects' / 'argus-drone.html'
 
 
 class ArgusPageTests(unittest.TestCase):
-    def test_page_is_linked_but_search_indexing_is_deferred(self):
+    def test_page_is_linked_and_open_to_search_indexing(self):
         page = PAGE.read_text(encoding='utf-8')
         home = (DIST / 'index.html').read_text(encoding='utf-8')
-        self.assertIn('<meta name="robots" content="noindex,follow">', page)
+        self.assertNotIn('noindex', page)
         self.assertIn('data-project-status="completed"', page)
         self.assertNotIn('argus-draft-badge">완료</span>', page)
         self.assertIn('argus-award-badge', page)
         self.assertIn('projects/argus-drone.html', home)
         self.assertIn('rel="canonical"', page)
         self.assertIn('og:url', page)
-        self.assertIn('argus-og.png', page)
+        self.assertIn('og/argus-drone-ko.png', page)
 
     def test_completed_project_describes_verified_results(self):
         page = PAGE.read_text(encoding='utf-8')

@@ -13,6 +13,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://neberrein.github.io/"/>
   </url>
   <url>
+    <loc>https://neberrein.github.io/projects/argus-drone.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://neberrein.github.io/projects/argus-drone.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://neberrein.github.io/en/projects/argus-drone.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neberrein.github.io/projects/argus-drone.html"/>
+  </url>
+  <url>
+    <loc>https://neberrein.github.io/en/projects/argus-drone.html</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://neberrein.github.io/projects/argus-drone.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://neberrein.github.io/en/projects/argus-drone.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neberrein.github.io/projects/argus-drone.html"/>
+  </url>
+  <url>
     <loc>https://neberrein.github.io/projects/crosswalk-gap.html</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://neberrein.github.io/projects/crosswalk-gap.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://neberrein.github.io/en/projects/crosswalk-gap.html"/>
