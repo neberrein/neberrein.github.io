@@ -121,6 +121,22 @@ class HomeLanguagesTests(unittest.TestCase):
                 self.assertEqual((int.from_bytes(data[16:20], 'big'), int.from_bytes(data[20:24], 'big')), (1200, 630), image[0])
         self.assertNotEqual(Page(DIST / 'index.html').meta('og:image'), Page(DIST / 'en/index.html').meta('og:image'))
 
+    def test_page_images_exist_and_stay_light(self):
+        pages = [DIST / 'index.html', DIST / 'en/index.html']
+        pages += [DIST / folder / name for name in PROJECTS for folder in ('projects', 'en/projects')]
+        for path in pages:
+            page = Page(path)
+            links = [a.get('src') for tag, a in page.tags if tag == 'img']
+            links += [a.get('poster') for tag, a in page.tags if tag == 'video']
+            links += [a.get('href') for tag, a in page.tags if tag in ('a', 'image')]
+            for link in links:
+                target = unquote(urlsplit(link or '').path)
+                if urlsplit(link or '').scheme or not re.search(r'\.(png|jpe?g|webp|gif)$', target, re.I):
+                    continue
+                image = (path.parent / target).resolve()
+                self.assertTrue(image.is_file(), f'{path}: {link}')
+                self.assertLess(image.stat().st_size, 800_000, f'{path}: {link}')
+
     def test_every_page_is_indexable_and_listed_in_the_sitemap(self):
         sitemap = (DIST / 'sitemap.xml').read_text(encoding='utf-8')
         urls = re.findall(r'<loc>([^<]+)</loc>', sitemap)

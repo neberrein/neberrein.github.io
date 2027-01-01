@@ -7,6 +7,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def image_size(data):
+    if data[:8] == b'\x89PNG\r\n\x1a\n':
+        return struct.unpack('>II', data[16:24])
+    if data[:4] == b'RIFF' and data[8:16] == b'WEBPVP8L':  # lossless WebP
+        bits = int.from_bytes(data[21:25], 'little')
+        return (bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1
+    raise ValueError('unsupported image format')
+
+
 class SensorEvidenceTests(unittest.TestCase):
     def setUp(self):
         self.page = (ROOT / 'dist/projects/sensor-fusion.html').read_text(encoding='utf-8')
@@ -23,11 +32,11 @@ class SensorEvidenceTests(unittest.TestCase):
         self.assertEqual(straight.count('sensor-sim-straight-state.png'), 1)
         self.assertNotIn('sensor-sim-turn-state.png', straight)
 
-    def test_image_dimensions_match_png(self):
-        for name in ('sensor-simulation-environment-hires.png', 'sensor-sim-turn-state.png',
+    def test_image_dimensions_match_file(self):
+        for name in ('sensor-simulation-environment-hires.webp', 'sensor-sim-turn-state.png',
                      'sensor-sim-straight-state.png', 'sensor-occlusion-result-marked.png'):
             tag = re.search(r'<img\b[^>]*src="\.\./assets/images/' + re.escape(name) + r'[^>]*>', self.page)[0]
-            width, height = struct.unpack('>II', (ROOT / 'dist/assets/images' / name).read_bytes()[16:24])
+            width, height = image_size((ROOT / 'dist/assets/images' / name).read_bytes())
             self.assertIn(f'width="{width}"', tag)
             self.assertIn(f'height="{height}"', tag)
 

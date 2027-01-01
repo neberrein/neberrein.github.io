@@ -89,8 +89,8 @@ class ArgusPageTests(unittest.TestCase):
 
     def test_single_platform_photo_and_updated_dimensions(self):
         page = PAGE.read_text(encoding='utf-8')
-        self.assertEqual(page.count('argus-drone-platform.jpg'), 1)
-        self.assertTrue((DIST / 'assets/images/argus-drone-platform.jpg').is_file())
+        self.assertEqual(page.count('argus-drone-platform.webp'), 1)
+        self.assertTrue((DIST / 'assets/images/argus-drone-platform.webp').is_file())
         for name, width, height in re.findall(r'<img src="../assets/images/(argus-[^"?]+\.svg)[^"]*" width="(\d+)" height="(\d+)"', page):
             root = ET.parse(DIST / 'assets/images' / name).getroot()
             self.assertEqual((width, height), (root.get('width'), root.get('height')))

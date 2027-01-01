@@ -158,7 +158,7 @@ class PresentationTests(unittest.TestCase):
         self.assertIn('davinci-vehicle-original.png', davinci)
         self.assertNotIn('경로계획', davinci)
         stm = (DIST / 'projects/stm32-tracking.html').read_text(encoding='utf-8')
-        self.assertIn('stm32-uart-detection-tracking.png', stm)
+        self.assertIn('stm32-uart-detection-tracking.webp', stm)
         self.assertIn('CANDIDATE CONFIRMED: angle=110', stm)
         self.assertIn('TRACKING START: angle=110', stm)
         self.assertIn('스캔 프레임 구성과 비교 규칙', stm)
@@ -192,7 +192,7 @@ class PresentationTests(unittest.TestCase):
             filename = 'crosswalk-observation-' + name + '.png'
             self.assertIn(filename, page)
             self.assertEqual((DIST / 'assets/images' / filename).read_bytes()[:8], b'\x89PNG\r\n\x1a\n')
-        for filename in ('crosswalk-filming-location.png', 'crosswalk-distance-calibration.png'):
+        for filename in ('crosswalk-filming-location.png', 'crosswalk-distance-calibration.webp'):
             self.assertIn(filename, page)
             self.assertTrue((DIST / 'assets/images' / filename).is_file())
         for step in (1, 2, 3):
@@ -225,7 +225,7 @@ class PresentationTests(unittest.TestCase):
     def test_stm32_hardware_labels_and_readable_actual_log(self):
         page = (DIST / 'projects/stm32-tracking.html').read_text(encoding='utf-8')
         hero = page.split('stm32-hardware-photo', 1)[1].split('</figure>', 1)[0]
-        self.assertIn('stm32-system-overview.jpg', hero)
+        self.assertIn('stm32-system-overview.webp', hero)
         for part in ('hardware-board', 'hardware-sensor', 'hardware-servo', 'hardware-led'):
             self.assertIn(part, hero)
         self.assertEqual(hero.count('<circle '), 4)
@@ -233,7 +233,7 @@ class PresentationTests(unittest.TestCase):
         self.assertIn('CANDIDATE: frame=23, angle=110, distance=108 mm, delta=57 mm', page)
         self.assertIn('LOCK SAMPLE: 2/3, angle=110, distance=14.8 cm', page)
         self.assertIn('TRACK TARGET: angle=110, distance=6.1 cm', page)
-        self.assertTrue((DIST / 'assets/images/stm32-uart-detection-tracking.png').is_file())
+        self.assertTrue((DIST / 'assets/images/stm32-uart-detection-tracking.webp').is_file())
         import xml.etree.ElementTree as ET
         source = ET.parse(DIST / 'assets/images/stm32-uart-detection-tracking.svg')
         extracts = source.findall('.//*[@data-verbatim="true"]')
