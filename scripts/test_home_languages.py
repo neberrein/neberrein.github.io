@@ -1,4 +1,5 @@
 """Ensure the Korean and English pages keep the same evidence and working links."""
+from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 import re
@@ -138,6 +139,19 @@ class HomeLanguagesTests(unittest.TestCase):
         script = (DIST / 'assets/site.js').read_text(encoding='utf-8')
         self.assertIn('video[data-autoplay]', script)
         self.assertIn(':where(img[width][height]) { height:auto; }', (DIST / 'assets/site.css').read_text(encoding='utf-8'))
+
+    def test_search_and_share_text_match(self):
+        pages = [('ko', DIST / 'index.html'), ('en', DIST / 'en/index.html')] + [(lang, path) for lang, path, _ in detail_pages()]
+        for lang, path in pages:
+            page = Page(path)
+            title = unescape(re.search(r'<title>(.*?)</title>', page.source)[1])
+            description = page.meta('description')
+            self.assertEqual(page.meta('og:title'), [title], path)
+            self.assertEqual(page.meta('og:description'), description, path)
+            low, high = (50, 110) if lang == 'ko' else (110, 165)
+            self.assertTrue(low <= len(description[0]) <= high, f'{path}: {len(description[0])}')
+        # The labels were reviewed by the whole team, not by one person.
+        self.assertIn('team-reviewed', Page(DIST / 'en/projects/argus-drone.html').meta('description')[0])
 
     def test_page_images_exist_and_stay_light(self):
         pages = [DIST / 'index.html', DIST / 'en/index.html']

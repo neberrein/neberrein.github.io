@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="IMU 시계열과 LSTM-FSM으로 전진, 후진과 정지를 판별한 주행 상태 판별 모듈의 설계 및 실차 검증">
-  <title>IMU LSTM-FSM 주행 상태 판별 | 곽민재</title>
+  <meta name="description" content="IMU 시계열로 전진, 후진, 정지를 판별하는 LSTM-FSM 모듈의 설계와 실차 검증. 트랙터 시험에서 평균 F1-score 99.50%를 기록했습니다.">
+  <title>IMU 기반 LSTM-FSM 주행 상태 판별 | 곽민재</title>
   <link rel="canonical" href="https://neberrein.github.io/projects/imu-lstm-fsm.html">
   <link rel="alternate" hreflang="ko" href="https://neberrein.github.io/projects/imu-lstm-fsm.html">
   <link rel="alternate" hreflang="en" href="https://neberrein.github.io/en/projects/imu-lstm-fsm.html">
   <link rel="alternate" hreflang="x-default" href="https://neberrein.github.io/projects/imu-lstm-fsm.html">
-  <meta property="og:locale" content="ko_KR"><meta property="og:locale:alternate" content="en_US"><meta property="og:type" content="website"><meta property="og:title" content="IMU 기반 LSTM-FSM 주행 상태 판별 | 곽민재"><meta property="og:description" content="차량 내부 신호 없이 IMU 시계열로 전진, 후진, 정지를 판별한 실차 연구"><meta property="og:url" content="https://neberrein.github.io/projects/imu-lstm-fsm.html"><meta property="og:image" content="https://neberrein.github.io/assets/og/imu-lstm-fsm.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="IMU 시계열을 LSTM과 FSM으로 처리해 주행 상태를 판별하는 구조도"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="IMU 기반 LSTM-FSM 주행 상태 판별 | 곽민재"><meta name="twitter:description" content="차량 내부 신호 없이 IMU 시계열로 전진, 후진, 정지를 판별한 실차 연구"><meta name="twitter:image" content="https://neberrein.github.io/assets/og/imu-lstm-fsm.png"><meta name="twitter:image:alt" content="IMU 시계열을 LSTM과 FSM으로 처리해 주행 상태를 판별하는 구조도">
+  <meta property="og:locale" content="ko_KR"><meta property="og:locale:alternate" content="en_US"><meta property="og:type" content="website"><meta property="og:title" content="IMU 기반 LSTM-FSM 주행 상태 판별 | 곽민재"><meta property="og:description" content="IMU 시계열로 전진, 후진, 정지를 판별하는 LSTM-FSM 모듈의 설계와 실차 검증. 트랙터 시험에서 평균 F1-score 99.50%를 기록했습니다."><meta property="og:url" content="https://neberrein.github.io/projects/imu-lstm-fsm.html"><meta property="og:image" content="https://neberrein.github.io/assets/og/imu-lstm-fsm.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="IMU 시계열을 LSTM과 FSM으로 처리해 주행 상태를 판별하는 구조도"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="IMU 기반 LSTM-FSM 주행 상태 판별 | 곽민재"><meta name="twitter:description" content="IMU 시계열로 전진, 후진, 정지를 판별하는 LSTM-FSM 모듈의 설계와 실차 검증. 트랙터 시험에서 평균 F1-score 99.50%를 기록했습니다."><meta name="twitter:image" content="https://neberrein.github.io/assets/og/imu-lstm-fsm.png"><meta name="twitter:image:alt" content="IMU 시계열을 LSTM과 FSM으로 처리해 주행 상태를 판별하는 구조도">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/site.css?readability=20260914&amp;v=readable-20270101b">
   <script src="../assets/site.js?v=sections-20270101" defer></script>
