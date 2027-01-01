@@ -1323,3 +1323,5 @@ a.publication:hover strong, a.publication:focus-visible strong { color: #9ed0ff;
 @media print { .case-toc, .to-top { display:none; } }
 /* Width and height attributes only reserve space while an image loads; the layout rules still set the size. */
 :where(img[width][height]) { height:auto; }
+/* Labels, step numbers and short captions stay at 11px or larger. */
+.brand span, .identity-card span, .project-table-head, .patent-card > span, .patent-card dt, .skill-card-head small, .credential-panel dt, .case-facts dt, .issue-grid span, .flow-ribbon article span, .flow-ribbon article small, .candidate-visual-grid span, .recovery-comparison span, .ownership-strip span, .perception-chain span, .cost-function > span, .state-machine span, .state-machine small, .failure-grid span, .rtos-map span, .rtos-map small, .state-flow article span, .state-flow article small, .execution-flow span, .execution-flow small { font-size:.6875rem; }

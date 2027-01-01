@@ -1,6 +1,7 @@
 .argus-page {
   --argus-blue:#21457c;
   --argus-cyan:#168ba6;
+  --argus-cyan-text:#137b93;
   --argus-amber:#b86612;
 }
 
@@ -94,7 +95,7 @@
 
 .argus-capabilities span,
 .argus-interface-grid span {
-  color:var(--argus-cyan);
+  color:var(--argus-cyan-text);
   font-size:.72rem;
   font-weight:850;
   letter-spacing:.06em;
